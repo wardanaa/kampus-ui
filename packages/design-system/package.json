@@ -1,0 +1,48 @@
+{
+  "name": "@kampus/design-system",
+  "version": "0.1.0",
+  "type": "module",
+  "private": false,
+  "files": [
+    "dist",
+    "src/tokens.css"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./styles.css": "./dist/design-system.css",
+    "./custom-elements.json": "./dist/custom-elements.json"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run cem",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "coverage": "vitest run --coverage",
+    "cem": "cem analyze --config custom-elements-manifest.config.mjs",
+    "check": "npm run test:run && npm run build && npm run build-storybook"
+  },
+  "dependencies": {
+    "vite": "^8.0.3"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "^5.1.1",
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@storybook/addon-a11y": "^10.3.3",
+    "@storybook/addon-docs": "^10.3.3",
+    "@storybook/addon-vitest": "^10.3.3",
+    "@storybook/html-vite": "^10.3.3",
+    "@storybook/web-components-vite": "^10.3.3",
+    "@testing-library/dom": "^10.4.1",
+    "@vitest/browser-playwright": "^4.1.2",
+    "@vitest/coverage-v8": "^4.1.2",
+    "jsdom": "^29.0.1",
+    "playwright": "^1.58.2",
+    "storybook": "^10.3.3",
+    "vitest": "^4.1.2"
+  }
+}

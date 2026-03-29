@@ -1,0 +1,32 @@
+{
+  "name": "kampus-ui",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -w @kampus/design-system build",
+    "storybook": "npm run -w @kampus/design-system storybook",
+    "build-storybook": "npm run -w @kampus/design-system build-storybook",
+    "test": "npm run -w @kampus/design-system test",
+    "coverage": "npm run -w @kampus/design-system coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish",
+    "check": "npm run -w @kampus/design-system check",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.30.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.1.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "prettier": "^3.8.1"
+  }
+}
